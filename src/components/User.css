@@ -1,0 +1,274 @@
+/* comment: wrapper making table horizontally scrollable */
+.user-table-wrap {
+  /* allow horizontal scroll when content too wide */
+  overflow-x: auto;
+  /* outer spacing */
+  margin: 12px 0;
+  /* system font stack */
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  /* main text color */
+  color: #0f1724;
+  /* design tokens */
+  --accent: #0b62d6;
+  --accent-2: #ff7a00;
+}
+
+/* comment: header layout */
+.user-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+/* comment: title style */
+.user-list-title {
+  margin: 0;
+  font-size: 20px;
+  color: var(--accent);
+  font-weight: 800;
+  letter-spacing: -0.2px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* comment: small rounded badge for user count */
+.user-count {
+  background: linear-gradient(90deg,var(--accent),#4aa3ff);
+  color: white;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 13px;
+  box-shadow: 0 2px 8px rgba(11,98,214,0.12);
+}
+
+/* comment: meta container next to title */
+.user-list-meta {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* comment: small hint text */
+.user-hint {
+  color: #6b7280;
+  font-size: 12px;
+}
+
+/* comment: main table container */
+.user-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 900px;
+  background: linear-gradient(180deg,#fff,#fbfdff);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(12,30,60,0.06);
+}
+
+/* comment: table cells padding and baseline styles */
+.user-table th,
+.user-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(15,23,36,0.06);
+  text-align: left;
+  vertical-align: top;
+  font-size: 13px;
+}
+
+/* comment: table header appearance */
+.user-table thead th {
+  background: linear-gradient(90deg,#f6f9ff,#f3f7ff);
+  font-weight: 700;
+  color: #12315a;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  text-transform: capitalize;
+}
+
+/* comment: left column for key/value view */
+.key-cell {
+  width: 25%;
+  color: #222;
+  font-weight: 600;
+}
+
+/* comment: generic value cell styling */
+.value-cell {
+  white-space: pre-wrap;
+  color: #102030;
+  max-width: 60ch;
+  word-break: break-word;
+}
+
+/* comment: nested object container */
+.nested {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+}
+
+/* comment: row inside nested object */
+.nested-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* comment: label for nested key */
+.nested-key {
+  color: #475569;
+  font-weight: 700;
+  min-width: 86px;
+  font-size: 12px;
+}
+
+/* comment: nested value text */
+.nested-val {
+  color: #0f1724;
+  word-break: break-word;
+  background: rgba(255,255,255,0.0);
+  padding: 0 6px;
+  border-radius: 6px;
+}
+
+/* comment: visual style for address block */
+.nested.address {
+  background: linear-gradient(90deg,#f7fbff,#f1f8ff);
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(11,61,145,0.06);
+  box-shadow: 0 4px 10px rgba(11,61,145,0.03) inset;
+}
+
+/* comment: visual style for company block */
+.nested.company {
+  background: linear-gradient(90deg,#fffaf4,#fff6ee);
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(185,100,0,0.06);
+  box-shadow: 0 4px 10px rgba(185,100,0,0.03) inset;
+}
+
+/* comment: small badge style for geo coordinates inside nested-val */
+.nested .nested-row .nested-val span.geo {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 3px 8px;
+  background: rgba(11,61,145,0.06);
+  color: #06326a;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* comment: preformatted JSON block style */
+.json {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Courier New", monospace;
+  font-size: 12px;
+  color: #0d1b2a;
+  background: rgba(0,0,0,0.03);
+  padding: 8px;
+  border-radius: 6px;
+}
+
+/* comment: style for explicit null values */
+.null {
+  color: #9aa3b2;
+  font-style: italic;
+}
+
+/* comment: zebra rows background */
+.user-table tr:nth-child(even) td {
+  background: rgba(247,250,255,0.6);
+}
+
+/* comment: hover highlight for rows */
+.user-table tbody tr:hover td {
+  background: rgba(235,245,255,0.95);
+  transform-origin: left;
+  transition: background 160ms ease;
+}
+
+/* comment: responsive breakpoint - keep min width on medium screens */
+@media (max-width: 900px) {
+  .user-table {
+    min-width: 720px;
+  }
+}
+
+/* comment: mobile view -> cards */
+@media (max-width: 700px) {
+  .user-table {
+    border: none;
+    box-shadow: none;
+    min-width: 0;
+  }
+
+  /* comment: hide header on mobile */
+  .user-table thead {
+    display: none;
+  }
+
+  /* comment: make rows block for card layout */
+  .user-table tbody,
+  .user-table tr,
+  .user-table td {
+    display: block;
+    width: 100%;
+  }
+
+  /* comment: card container spacing */
+  .user-table tr {
+    margin: 10px 0;
+    background: linear-gradient(180deg,#ffffff,#fbfdff);
+    border-radius: 10px;
+    padding: 12px;
+    box-shadow: 0 6px 18px rgba(12,30,60,0.04);
+  }
+
+  /* comment: cell layout inside card */
+  .user-table td {
+    padding: 8px 12px;
+    border: none;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  /* comment: show label via data-label attribute */
+  .user-table td::before {
+    content: attr(data-label);
+    flex: 0 0 40%;
+    color: #475569;
+    font-weight: 700;
+    text-transform: capitalize;
+    font-size: 13px;
+  }
+
+  /* comment: nested block width inside card */
+  .user-table td .nested {
+    width: 60%;
+  }
+
+  /* comment: slightly smaller gap on mobile */
+  .nested-row {
+    gap: 8px;
+  }
+}
+
+/* comment: very large screens */
+@media (min-width: 1600px) {
+  .user-table {
+    min-width: 1100px;
+  }
+}
